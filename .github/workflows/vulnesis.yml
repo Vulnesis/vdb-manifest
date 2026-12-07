@@ -1,5 +1,5 @@
-# Managed by `vulnesis gha init`. Edit .vulnetix/workflow.yaml and re-run it.
-name: Vulnetix Security
+# Managed by `vulnesis gha init`. Edit .vulnesis/workflow.yaml and re-run it.
+name: Vulnesis Security
 
 on:
   push:
@@ -21,7 +21,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: Vulnesis/cli/secrets@v0.0.1
+      - uses: Vulnesis/cli/secrets@v0.1.0
         with:
           org-id: ${{ secrets.VULNETIX_ORG_ID }}
           api-key: ${{ secrets.VULNETIX_API_KEY }}
@@ -31,12 +31,12 @@ jobs:
           artifact-name: secrets
           fail-on-findings: false
           rules: |
-            Vulnetix/community-rules
-            Vulnetix/opa-fugue-regula
-            Vulnetix/opa-checkmarx-kics
-            Vulnetix/opa-cds-aws-tf
-            Vulnetix/opa-cigna-tf
-            Vulnetix/opa-aquasecurity-trivy
+            Vulnesis/community-rules
+            Vulnesis/opa-fugue-regula
+            Vulnesis/opa-checkmarx-kics
+            Vulnesis/opa-cds-aws-tf
+            Vulnesis/opa-cigna-tf
+            Vulnesis/opa-aquasecurity-trivy
 
   sast-go:
     name: SAST go
@@ -45,21 +45,21 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: Vulnesis/cli/sast/go@v0.0.1
+      - uses: Vulnesis/cli/sast/go@v0.1.0
         with:
           org-id: ${{ secrets.VULNETIX_ORG_ID }}
           api-key: ${{ secrets.VULNETIX_API_KEY }}
           artifact-name: sast-go
           fail-on-findings: false
           rules: |
-            Vulnetix/community-rules
-            Vulnetix/opa-fugue-regula
-            Vulnetix/opa-checkmarx-kics
-            Vulnetix/opa-cds-aws-tf
-            Vulnetix/opa-cigna-tf
-            Vulnetix/opa-aquasecurity-trivy
-            Vulnetix/opa-gosec
-      - uses: Vulnesis/cli/sast@v0.0.1
+            Vulnesis/community-rules
+            Vulnesis/opa-fugue-regula
+            Vulnesis/opa-checkmarx-kics
+            Vulnesis/opa-cds-aws-tf
+            Vulnesis/opa-cigna-tf
+            Vulnesis/opa-aquasecurity-trivy
+            Vulnesis/opa-gosec
+      - uses: Vulnesis/cli/sast@v0.1.0
         if: ${{ !cancelled() }}
         with:
           org-id: ${{ secrets.VULNETIX_ORG_ID }}
@@ -68,12 +68,12 @@ jobs:
           artifact-name: sast-go-rest
           fail-on-findings: false
           rules: |
-            Vulnetix/community-rules
-            Vulnetix/opa-fugue-regula
-            Vulnetix/opa-checkmarx-kics
-            Vulnetix/opa-cds-aws-tf
-            Vulnetix/opa-cigna-tf
-            Vulnetix/opa-aquasecurity-trivy
+            Vulnesis/community-rules
+            Vulnesis/opa-fugue-regula
+            Vulnesis/opa-checkmarx-kics
+            Vulnesis/opa-cds-aws-tf
+            Vulnesis/opa-cigna-tf
+            Vulnesis/opa-aquasecurity-trivy
 
   sca-go:
     name: SCA go
@@ -82,13 +82,13 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: Vulnesis/cli/sca/go@v0.0.1
+      - uses: Vulnesis/cli/sca/go@v0.1.0
         with:
           org-id: ${{ secrets.VULNETIX_ORG_ID }}
           api-key: ${{ secrets.VULNETIX_API_KEY }}
           artifact-name: sca-go
           fail-on-findings: false
-      - uses: Vulnesis/cli/sca@v0.0.1
+      - uses: Vulnesis/cli/sca@v0.1.0
         if: ${{ !cancelled() }}
         with:
           org-id: ${{ secrets.VULNETIX_ORG_ID }}
@@ -104,7 +104,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: Vulnesis/cli/sca/pip@v0.0.1
+      - uses: Vulnesis/cli/sca/pip@v0.1.0
         with:
           org-id: ${{ secrets.VULNETIX_ORG_ID }}
           api-key: ${{ secrets.VULNETIX_API_KEY }}
@@ -118,7 +118,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: Vulnesis/cli/license@v0.0.1
+      - uses: Vulnesis/cli/license@v0.1.0
         with:
           org-id: ${{ secrets.VULNETIX_ORG_ID }}
           api-key: ${{ secrets.VULNETIX_API_KEY }}
@@ -132,7 +132,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: Vulnesis/cli/cbom@v0.0.1
+      - uses: Vulnesis/cli/cbom@v0.1.0
         with:
           org-id: ${{ secrets.VULNETIX_ORG_ID }}
           api-key: ${{ secrets.VULNETIX_API_KEY }}
@@ -146,7 +146,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: Vulnesis/cli/aibom@v0.0.1
+      - uses: Vulnesis/cli/aibom@v0.1.0
         with:
           org-id: ${{ secrets.VULNETIX_ORG_ID }}
           api-key: ${{ secrets.VULNETIX_API_KEY }}
@@ -169,7 +169,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
-      - uses: Vulnesis/cli/analyze@v0.0.1
+      - uses: Vulnesis/cli/analyze@v0.1.0
         with:
           org-id: ${{ secrets.VULNETIX_ORG_ID }}
           api-key: ${{ secrets.VULNETIX_API_KEY }}
@@ -183,7 +183,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: Vulnesis/cli/sbom@v0.0.1
+      - uses: Vulnesis/cli/sbom@v0.1.0
         with:
           org-id: ${{ secrets.VULNETIX_ORG_ID }}
           api-key: ${{ secrets.VULNETIX_API_KEY }}
@@ -201,7 +201,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: Vulnesis/cli/gha-upload@v0.0.1
+      - uses: Vulnesis/cli/gha-upload@v0.1.0
         with:
           org-id: ${{ secrets.VULNETIX_ORG_ID }}
           api-key: ${{ secrets.VULNETIX_API_KEY }}
@@ -226,7 +226,7 @@ jobs:
           pattern: "{sca,cbom,aibom}"
           merge-multiple: true
           path: boms
-      - uses: Vulnesis/cli/tea-release@v0.0.1
+      - uses: Vulnesis/cli/tea-release@v0.1.0
         with:
           org-id: ${{ secrets.VULNETIX_ORG_ID }}
           api-key: ${{ secrets.VULNETIX_API_KEY }}

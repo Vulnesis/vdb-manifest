@@ -1,0 +1,41 @@
+version: 1
+runner: vulnesis-cf
+rules:
+  secrets:
+    - Vulnesis/community-rules
+    - Vulnesis/opa-fugue-regula
+    - Vulnesis/opa-checkmarx-kics
+    - Vulnesis/opa-cds-aws-tf
+    - Vulnesis/opa-cigna-tf
+    - Vulnesis/opa-aquasecurity-trivy
+  sast:
+    - Vulnesis/community-rules
+    - Vulnesis/opa-fugue-regula
+    - Vulnesis/opa-checkmarx-kics
+    - Vulnesis/opa-cds-aws-tf
+    - Vulnesis/opa-cigna-tf
+    - Vulnesis/opa-aquasecurity-trivy
+  iac:
+    - Vulnesis/community-rules
+    - Vulnesis/opa-fugue-regula
+    - Vulnesis/opa-checkmarx-kics
+    - Vulnesis/opa-cds-aws-tf
+    - Vulnesis/opa-cigna-tf
+    - Vulnesis/opa-aquasecurity-trivy
+    - Vulnesis/opa-snyk-labs-iac
+  containers:
+    - Vulnesis/community-rules
+    - Vulnesis/opa-fugue-regula
+    - Vulnesis/opa-checkmarx-kics
+    - Vulnesis/opa-cds-aws-tf
+    - Vulnesis/opa-cigna-tf
+    - Vulnesis/opa-aquasecurity-trivy
+  "sast/go":
+    - Vulnesis/opa-gosec
+  "sast/python":
+    - Vulnesis/opa-py-ruff
+license: true
+cbom: true
+aibom: true
+analyze: true
+triggers: belai
