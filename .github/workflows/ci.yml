@@ -17,7 +17,7 @@ permissions:
 jobs:
   test:
     name: Build, Vet & Test
-    runs-on: [self-hosted, Linux, X64, vulnesis-cf]
+    runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - name: Checkout
